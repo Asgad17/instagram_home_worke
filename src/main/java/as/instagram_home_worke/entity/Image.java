@@ -7,12 +7,11 @@ import lombok.experimental.FieldDefaults;
 @Entity
 @Table(name = "images")
 
+@Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Getter
-@Setter
+@Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@ToString
 public class Image {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -22,10 +21,4 @@ public class Image {
     @ManyToOne
     @JoinColumn(name = "post_id")
     Post post;
-    @OneToOne
-    User user;
-
-    public Image(String imageUrl) {
-        this.imageUrl = imageUrl;
-    }
 }

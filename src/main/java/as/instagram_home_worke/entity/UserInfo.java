@@ -6,30 +6,24 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 
 @Entity
-@Table(name = "usets_info")
+@Table(name = "users_info")
 
+@Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Getter
-@Setter
+@Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@ToString
 public class UserInfo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
     String fullName;
     String biography;
+    @Enumerated(EnumType.STRING)
     Gender gender;
     String image;
 
     @OneToOne
+    @JoinColumn(name = "user_id")
     User user;
-
-    public UserInfo(String fullName, String biography, Gender gender, String image) {
-        this.fullName = fullName;
-        this.biography = biography;
-        this.gender = gender;
-        this.image = image;
-    }
 }

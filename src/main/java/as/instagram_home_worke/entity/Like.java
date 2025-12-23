@@ -7,28 +7,24 @@ import lombok.experimental.FieldDefaults;
 @Entity
 @Table(name = "liks")
 
+@Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Getter
-@Setter
+@Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@ToString
 public class Like {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
-    String isLike;
+    Boolean isLike;
 
+    @ManyToOne
+    @JoinColumn(name ="user_id")
+    User user;
     @ManyToOne
     @JoinColumn(name = "post_id")
     Post post;
     @ManyToOne
     @JoinColumn(name = "comment_id")
     Comment comment;
-    @OneToOne
-    User user;
-
-    public Like(String isLike) {
-        this.isLike = isLike;
-    }
 }

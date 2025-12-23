@@ -4,23 +4,24 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "comments")
 
+@Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Getter
-@Setter
+@Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@ToString
 public class Comment {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
     String comment;
-    String createdAt;
+    LocalDate createdAt = LocalDate.now();
 
     @ManyToOne
     @JoinColumn(name = "user_id")
@@ -28,11 +29,6 @@ public class Comment {
     @ManyToOne
     @JoinColumn(name = "post_id")
     Post post;
-    @OneToMany
-    List<Like> likes;
-
-    public Comment(String comment, String createdAt) {
-        this.comment = comment;
-        this.createdAt = createdAt;
-    }
+    @OneToMany(mappedBy = "comment", cascade = CascadeType.ALL)
+    List<Like> likes = new ArrayList<>();
 }

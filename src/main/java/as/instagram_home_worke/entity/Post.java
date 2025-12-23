@@ -3,41 +3,43 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "posts")
 
+@Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Getter
-@Setter
+@Builder
 @FieldDefaults(level = AccessLevel.PRIVATE)
-@ToString
 public class Post {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
     String title;
     String description;
-    String createdAt;
+    LocalDate createdAt = LocalDate.now();
+
     @ManyToOne
     @JoinColumn(name = "user_id")
     User user;
-    @OneToMany
-    List<Comment> comment;
-    @OneToMany(mappedBy = "post", cascade = {
-            CascadeType.PERSIST,
-            CascadeType.MERGE,
-            CascadeType.REFRESH,
-            CascadeType.REMOVE})
-    List<Image> images;
-    @OneToMany
-    List<Like> likes;
+    @OneToMany(mappedBy = "post")
+    List<Comment> comments;
 
-    public Post(String title, String description, String createdAt) {
-        this.title = title;
-        this.description = description;
-        this.createdAt = createdAt;
-    }
+    @OneToMany(mappedBy = "post", cascade = CascadeType.REMOVE)
+    private List<Like> likes;
+
+    @OneToMany(mappedBy = "post", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Image> images = new ArrayList<>(); // ✅ обязательно инициализировать
+
+    @ManyToMany
+    @JoinTable(
+            name = "post_collabs",
+            joinColumns = @JoinColumn(name = "post_id"),
+            inverseJoinColumns = @JoinColumn(name = "user_id")
+    )
+    private List<User> collabs = new ArrayList<>();
 }
